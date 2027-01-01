@@ -26,16 +26,20 @@ impl std::fmt::Debug for CacheNumerico {
 impl CacheNumerico {
     fn obter_constantes(&mut self) -> Result<&mut Consts, ErroCalculo> {
         if self.constantes.is_none() {
-            let novas = Consts::new().map_err(|erro| ErroCalculo::ErroNumerico {
-                detalhe: format!("falha ao inicializar cache numérico: {erro:?}"),
+            let novas = Consts::new().map_err(|erro| {
+                ErroCalculo::numerico(
+                    format!("falha ao inicializar cache: {erro:?}"),
+                    "constantes numéricas válidas",
+                )
             })?;
             self.constantes = Some(novas);
         }
-        self.constantes
-            .as_mut()
-            .ok_or_else(|| ErroCalculo::ErroNumerico {
-                detalhe: "cache numérico indisponível após inicialização".to_string(),
-            })
+        self.constantes.as_mut().ok_or_else(|| {
+            ErroCalculo::numerico(
+                "cache numérico ausente após inicialização",
+                "constantes numéricas disponíveis",
+            )
+        })
     }
 }
 
@@ -80,7 +84,7 @@ impl NumeroReal {
 
     pub(crate) fn dividir(&self, outro: &Self) -> Result<Self, ErroCalculo> {
         if outro.valor.is_zero() {
-            return Err(ErroCalculo::DivisaoPorZero);
+            return Err(ErroCalculo::divisao_por_zero());
         }
         let valor = self
             .valor
@@ -106,8 +110,11 @@ impl NumeroReal {
         let (sinal, mut digitos, mut expoente) = self
             .valor
             .convert_to_radix(Radix::Dec, MODO_ARREDONDAMENTO, constantes)
-            .map_err(|erro| ErroCalculo::ErroNumerico {
-                detalhe: format!("falha ao converter para decimal: {erro:?}"),
+            .map_err(|erro| {
+                ErroCalculo::numerico(
+                    format!("falha na conversão decimal: {erro:?}"),
+                    "conversão decimal válida",
+                )
             })?;
         arredondar_para_digitos(&mut digitos, &mut expoente, digitos_significativos);
         if digitos.is_empty() || digitos.iter().all(|&d| d == 0) {
@@ -124,9 +131,11 @@ impl NumeroReal {
 
 fn validar_finito(valor: BigFloat, contexto: &str) -> Result<NumeroReal, ErroCalculo> {
     if valor.is_nan() || valor.is_inf() {
-        return Err(ErroCalculo::ErroNumerico {
-            detalhe: format!("resultado não finito ao avaliar '{contexto}'"),
-        });
+        let sanitizado = crate::erro::sanitizar_trecho(contexto);
+        return Err(ErroCalculo::numerico(
+            format!("resultado não finito em '{sanitizado}'"),
+            "número finito",
+        ));
     }
     Ok(NumeroReal { valor })
 }
