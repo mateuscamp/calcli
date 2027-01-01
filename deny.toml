@@ -1,0 +1,30 @@
+[graph]
+all-features = false
+
+[advisories]
+db-path = "~/.cargo/advisory-db"
+yanked = "warn"
+
+[licenses]
+confidence-threshold = 0.8
+allow = [
+    "AGPL-3.0-or-later",
+    "MIT",
+    "Apache-2.0",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Unicode-3.0",
+    "Zlib",
+]
+
+[bans]
+# Crates transitivos de terceiros podem carregar mais de uma versão sem afetar o contrato público.
+multiple-versions = "warn"
+wildcards = "deny"
+# Permite dependências internas por path no workspace sem repetir versão em todo Cargo.toml.
+allow-wildcard-paths = true
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"

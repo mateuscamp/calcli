@@ -1,0 +1,20 @@
+[package]
+name = "calcli-interface"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[[bin]]
+name = "calcli"
+path = "src/main.rs"
+
+[dependencies]
+calcli-calculo = { path = "../calculo" }
+calcli-sessao = { path = "../sessao" }
+clap = { version = "4", features = ["derive"] }
+crossterm = "0.29"
+ratatui = "0.30"
+
+[lints]
+workspace = true

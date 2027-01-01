@@ -1,0 +1,30 @@
+# Build e cache local
+/target
+.direnv/
+result
+result-*
+
+# Ambiente, segredos e chaves (repositório público)
+.env
+.env.*
+!.env.example
+.envrc.local
+*.pem
+*.key
+*.p12
+*.pfx
+*.secret
+secrets.*
+
+# Rascunhos, logs e arquivos de sessão locais
+*.log
+brief.md
+resposta.md
+*.sessao
+*.history
+
+# Temporários de editor / SO
+*.swp
+*.swo
+*~
+.DS_Store

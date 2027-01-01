@@ -1,0 +1,11 @@
+[package]
+name = "calcli-calculo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+astro-float = "0.9"
+
+[lints]
+workspace = true
