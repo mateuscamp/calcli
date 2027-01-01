@@ -1,18 +1,25 @@
+use std::env;
 use std::io::{self, IsTerminal};
 use std::process::ExitCode;
 
-use calcli_interface::cli::{ArgumentosCli, executar_modo_direto};
+use calcli_interface::cli::{ArgumentosCli, executar_modo_direto, normalizar_argumentos_cli};
 use calcli_interface::estado::EstadoTela;
 use calcli_interface::tui::executar_tui;
 use clap::Parser;
 
 fn main() -> ExitCode {
-    let argumentos = ArgumentosCli::parse();
-    let usar_modo_direto =
-        argumentos.avaliar_direto || !argumentos.expressao.is_empty() || !io::stdin().is_terminal();
-
-    if usar_modo_direto {
+    let argumentos = ArgumentosCli::parse_from(normalizar_argumentos_cli(env::args_os()));
+    if argumentos.avaliar_direto || !argumentos.expressao.is_empty() {
         return rodar_direto(&argumentos);
+    }
+    if !io::stdin().is_terminal() {
+        return rodar_direto(&argumentos);
+    }
+    if !io::stdout().is_terminal() {
+        eprintln!(
+            "erro: a TUI interativa exige terminal no stdout; use --eval ou redirecione a entrada padrão"
+        );
+        return ExitCode::FAILURE;
     }
     rodar_tui()
 }

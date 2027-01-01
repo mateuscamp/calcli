@@ -40,7 +40,7 @@ echo "10 / 4" | cargo run --quiet --bin calcli
 Dica para o `zsh` (após instalar o binário no `PATH`), evitando expansão de `*` e `^` sem aspas:
 
 ```sh
-alias c='noglob calcli --eval'
+alias c='noglob calcli --eval --'
 ```
 
 *(Expressões com parênteses como `c '(2 + 3) * 4'` continuam precisando de aspas porque `(` e `)` são operadores da gramática do shell.)*

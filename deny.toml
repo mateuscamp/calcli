@@ -3,7 +3,7 @@ all-features = false
 
 [advisories]
 db-path = "~/.cargo/advisory-db"
-yanked = "warn"
+yanked = "deny"
 
 [licenses]
 confidence-threshold = 0.8
